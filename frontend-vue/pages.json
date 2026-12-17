@@ -1,0 +1,60 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": { "navigationBarTitleText": "电商商城", "enablePullDownRefresh": false, "onReachBottomDistance": 100 }
+    },
+    {
+      "path": "pages/cart/cart",
+      "style": { "navigationBarTitleText": "购物车" }
+    },
+    {
+      "path": "pages/coupon/coupon",
+      "style": { "navigationBarTitleText": "优惠券" }
+    },
+    {
+      "path": "pages/order/order",
+      "style": { "navigationBarTitleText": "我的订单" }
+    },
+    {
+      "path": "pages/user/user",
+      "style": { "navigationBarTitleText": "个人中心" }
+    },
+    {
+      "path": "pages/login/login",
+      "style": { "navigationBarTitleText": "登录" }
+    },
+    {
+      "path": "pages/detail/detail",
+      "style": { "navigationBarTitleText": "商品详情" }
+    },
+    {
+      "path": "pages/order/checkout",
+      "style": { "navigationBarTitleText": "确认订单" }
+    },
+    {
+      "path": "pages/chat/chat",
+      "style": { "navigationBarTitleText": "智能客服" }
+    }
+  ],
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#ff5000",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "black",
+    "list": [
+      { "pagePath": "pages/index/index", "text": "首页" },
+      { "pagePath": "pages/cart/cart", "text": "购物车" },
+      { "pagePath": "pages/coupon/coupon", "text": "优惠券" },
+      { "pagePath": "pages/order/order", "text": "订单" },
+      { "pagePath": "pages/chat/chat", "text": "智能客服" }, 
+      { "pagePath": "pages/user/user", "text": "个人" }
+    ]
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "电商商城",
+    "navigationBarBackgroundColor": "#FFFFFF",
+    "backgroundColor": "#F5F5F5"
+  }
+}
