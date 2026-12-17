@@ -1,0 +1,36 @@
+spring:
+  data:
+    redis:
+      host: ${REDIS_HOST:localhost}
+      port: ${REDIS_PORT:6379}
+      database: 0
+  redis:
+    redisson:
+      config: |
+        singleServerConfig:
+          address: redis://${REDIS_HOST:localhost}:${REDIS_PORT:6379}
+          database: 0
+  datasource:
+    url: jdbc:mysql://${MYSQL_HOST:localhost}:3306/dianshang?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Shanghai&characterEncoding=UTF-8&useUnicode=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:your_password}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      connection-init-sql: SET NAMES utf8mb4
+      connection-test-query: SELECT 1
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+
+aliyun:
+  oss:
+    endpoint: ${OSS_ENDPOINT:https://oss-cn-beijing.aliyuncs.com}
+    bucketName: ${OSS_BUCKET:your_bucket}
+    region: ${OSS_REGION:cn-beijing}
+
+rocketmq:
+  name-server: ${ROCKETMQ_NAMESERVER:127.0.0.1:9876}
+  producer:
+    group: seckill-producer-group
+    send-message-timeout: 3000

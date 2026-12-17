@@ -1,9 +1,9 @@
-# === 本地忽略规则===
+# === 本地忽略规则 ===
 langchain_code/
 langgraph_code/
 main.py
 
-# 环境变量
+# 环境变量（极其重要）
 .env
 *.env
 
@@ -11,16 +11,21 @@ main.py
 __pycache__/
 *.pyc
 
-# IDE 配置
-.idea/
-
-# === 远程原有的 Java 模板 ===
+# Java 构建产物与 IDE
+target/
 *.class
+*.jar
+*.war
+.idea/
+*.iml
+
+# 系统文件
+.DS_Store
+
+# 日志/压缩包等
 *.log
 *.ctxt
 .mtj.tmp/
-*.jar
-*.war
 *.nar
 *.ear
 *.zip
