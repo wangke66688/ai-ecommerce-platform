@@ -3,7 +3,7 @@ langchain_code/
 langgraph_code/
 main.py
 
-# 环境变量（极其重要）
+# 环境变量
 .env
 *.env
 
