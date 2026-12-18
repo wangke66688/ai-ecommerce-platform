@@ -10,6 +10,7 @@ from langchain.agents import create_agent
 from langchain_core.messages import HumanMessage,ToolMessage
 from langgraph.graph import StateGraph
 from langgraph.constants import START, END
+from pymilvus import MilvusClient, AnnSearchRequest, RRFRanker
 #创建一个工具函数,用于大模型去向量数据库中搜索匹配的商品数据
 @tool
 def search_products(runtime: ToolRuntime,product:str,limit:int=5) ->str:
@@ -28,13 +29,28 @@ def search_products(runtime: ToolRuntime,product:str,limit:int=5) ->str:
     #创建Milvus客户端
     client = MilvusClient("http://localhost:19530")
     #切换到对应数据库下
-    client.use_database(db_name="Rag_Shopping")
-    # 将该向量去Milvus中进行相似度对比
-    search_result = client.search(
-        collection_name="Rag_Shopping",
-        data=[user_question],  # 必须传一个二维数组
-        limit=limit,#单次查询返回的相似商品信息
-        output_fields=["text"],  # 要查询出来的字段
+    client.use_database(db_name="Rag_Shopping1")
+    #创建稠密向量请求,也就是向量检索,传递的是向量数据
+    dense_req = AnnSearchRequest(
+        data=[user_question],
+        anns_field="vector",
+        param={"metric_type": "COSINE"},
+        limit=limit * 2
+    )
+    #创建稀疏请求,也就是BM25,直接传递原始的数据
+    sparse_req = AnnSearchRequest(
+        data=[product],
+        anns_field="sparse",
+        param={"metric_type": "BM25"},
+        limit=limit * 2
+    )
+    #混合检索+RRF融合
+    search_result = client.hybrid_search(
+        collection_name="Rag_Shopping1",
+        reqs=[dense_req, sparse_req],
+        ranker=RRFRanker(k=60),
+        limit=limit,
+        output_fields=["text"]
     )
     #因为从向量数据库查询出来的结果是一个字典,而ToolMessage的content字段只接收字符串
     #所以要将向量数据库查询出来的结果查询出来的结果转成一个字符串
